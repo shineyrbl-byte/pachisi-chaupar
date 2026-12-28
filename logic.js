@@ -12,7 +12,7 @@ export const END = 8; export const square = (p, at) => (at < 0 || at >= HOME ? n
 export const CASTLE = new Set([0, 1, 2, 3].flatMap((q) => [turn([9, 18], q), turn([10, 14], q), turn([8, 14], q)]).map(String));
 // at: -1 waiting in the middle (enters with a grace throw), 0..6 down the own arm, 7..74 around, 75 = back at the end of the arm … then HOME steps up again.
 export const spot = (p, at) => { if (at < 0) return null; if (at < 75) return square(p, at); if (at >= LAST) return null; return turn([9, 17 - (at - 75)], p); }; export const LAST = 82;
-export const start = (r = Math.random) => ({ r, pieces: Array.from({ length: 4 }, () => [-1, -1, -1, -1]), turn: 0, roll: null, again: false, kept: 0, news: [], done: false });
+export const start = (r = Math.random) => ({ r, pieces: Array.from({ length: 4 }, () => [0, -1, -1, -1]), turn: 0, roll: null, again: false, kept: 0, news: [], done: false });
 export const team = (p) => p % 2;
 const at = (g, xy) => { const o = []; g.pieces.forEach((l, p) => l.forEach((a, i) => { const s = spot(p, a); if (s && s[0] === xy[0] && s[1] === xy[1]) o.push([p, i]); })); return o; };
 export function target(g, p, i, v = g.roll) { const a = g.pieces[p][i]; if (a === LAST) return null; if (a < 0) return v.grace ? 0 : null; const b = Math.min(LAST, a + v.value); if (b === LAST) return b; const s = spot(p, b), o = at(g, s); if (CASTLE.has(String(s)) && o.some(([q]) => team(q) !== team(p))) return null; return b; }

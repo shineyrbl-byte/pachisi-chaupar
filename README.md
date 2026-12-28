@@ -8,7 +8,7 @@ The old game with cowrie shells. Emperors played it with people as pieces.
 
 ## How to play
 
-You and your partner in gold play against green and black. Throw six shells, bring in pieces with a 6, 10 or 25, and take all eight around the board and home. Pieces on a cross are safe. The game is saved when you leave.
+You and your partner in gold play against green and black. Throw six shells, bring in pieces with a 6, 10 or 25, and take all eight around the board and home. With no piece on the board you may throw three times. Pieces on a cross are safe. The game is saved when you leave.
 
 ## How it works
 
